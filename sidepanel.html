@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Ads Extractor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Amazon Ads Extractor</h1>
+        
+        <div style="background: #fff3cd; padding: 12px; border-radius: 6px; margin-bottom: 20px; font-size: 12px; color: #856404; border-left: 4px solid #ffc107;">
+            <strong>⚠️ Important:</strong><br>
+            Make sure you're on Amazon Advertising before starting!<br>
+            <code>advertising.amazon.com</code>
+        </div>
+
+        <!-- NEW: Popup Feature -->
+        <div class="form-group">
+            <button id="openPopupBtn" class="btn btn-secondary">🔗 Open Current Page in Popup</button>
+            <small style="color: #666; display: block; margin-top: 5px;">Creates a duplicate popup window for extraction</small>
+        </div>
+        
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e0e0e0;">
+        
+        <!-- Data Extraction Section -->
+        <h2 style="margin-top: 0;">📊 Data Extraction</h2>
+        
+        <div class="form-group">
+            <label><strong>🌍 Marketplaces</strong></label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" value="US"> 🇺🇸 United States</label>
+                <label><input type="checkbox" value="CA"> 🇨🇦 Canada</label>
+                <label><input type="checkbox" value="UK"> 🇬🇧 United Kingdom</label>
+                <label><input type="checkbox" value="DE"> 🇩🇪 Germany</label>
+                <label><input type="checkbox" value="JP" checked> 🇯🇵 Japan</label>
+                <label><input type="checkbox" value="FR"> 🇫🇷 France</label>
+                <label><input type="checkbox" value="IT"> 🇮🇹 Italy</label>
+                <label><input type="checkbox" value="ES"> 🇪🇸 Spain</label>
+                <label><input type="checkbox" value="AU"> 🇦🇺 Australia</label>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label><strong>📅 Date Range</strong></label>
+            <select id="dateRange">
+                <option value="today">📈 Today</option>
+                <option value="yesterday">📊 Yesterday</option>
+                <option value="last7days">📉 Last 7 days</option>
+                <option value="lastweek">📋 Last week</option>
+                <option value="last30days">📈 Last 30 days</option>
+                <option value="thismonth">📊 This month</option>
+                <option value="lastmonth">📉 Last month</option>
+                <option value="lifetime">🏆 Lifetime</option>
+                <option value="custom" selected>📅 Custom Range</option>
+                <option value="all">🔄 All Date Ranges</option>
+            </select>
+        </div>
+        
+        <div id="customDates" class="form-group">
+            <label><strong>🗓️ Custom Date Range</strong></label>
+            <div class="date-inputs">
+                <div>
+                    <small>From:</small>
+                    <input type="date" id="startDate" value="2025-06-20">
+                </div>
+                <div>
+                    <small>To:</small>
+                    <input type="date" id="endDate" value="2025-07-10">
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <button id="startBtn" class="btn btn-primary">🚀 Start Extraction</button>
+        </div>
+        
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #e0e0e0;">
+        
+        <!-- Status/Info Section -->
+        <div class="info-section">
+            <h3>ℹ️ How it works:</h3>
+            <ol style="font-size: 12px; color: #666; margin: 0; padding-left: 20px;">
+                <li>Creates a minimized popup window</li>
+                <li>Applies country filters automatically</li>
+                <li>Extracts data for each date/range</li>
+                <li>Sends results to Google Sheets</li>
+                <li>Closes automatically when done</li>
+            </ol>
+            
+            <div style="background: #e7f3ff; padding: 10px; border-radius: 5px; margin-top: 15px; font-size: 11px; color: #0066cc;">
+                <strong>💡 Pro Tip:</strong> The popup runs in the background while you continue working!
+            </div>
+        </div>
+    </div>
+    
+    <script src="sidepanel.js"></script>
+</body>
+</html>

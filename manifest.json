@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon Ads Data Extractor",
+  "version": "2.4",
+  "description": "Automates data extraction from Amazon Advertising Console - Side Panel Operation",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "sidePanel",
+    "windows",
+    "activeTab",
+    "alarms",
+    "notifications",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://advertising.amazon.com/*",
+    "https://*.advertising.amazon.com/*",
+    "https://advertising.amazon.co.jp/*",
+    "https://*.advertising.amazon.co.jp/*",
+    "https://script.google.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Amazon Ads Extractor",
+    "default_popup": ""
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://advertising.amazon.com/*",
+        "https://*.advertising.amazon.com/*",
+        "https://advertising.amazon.co.jp/*",
+        "https://*.advertising.amazon.co.jp/*"
+      ],
+      "js": ["extraction.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["extraction.js"],
+      "matches": [
+        "https://advertising.amazon.com/*",
+        "https://*.advertising.amazon.com/*",
+        "https://advertising.amazon.co.jp/*",
+        "https://*.advertising.amazon.co.jp/*"
+      ]
+    },
+    {
+      "resources": ["scheduler.html", "scheduler.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "open-scheduler": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Open the scheduler"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

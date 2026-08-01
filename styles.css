@@ -1,0 +1,324 @@
+/* styles.css v2.3 - Enhanced Side Panel Styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    width: 350px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.container {
+    padding: 20px;
+    background: white;
+    margin: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 20px 0;
+    color: #232f3e;
+    text-align: center;
+    font-weight: 700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+h2 {
+    font-size: 16px;
+    margin: 20px 0 12px 0;
+    color: #232f3e;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 15px 0 10px 0;
+    color: #555;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #232f3e;
+    font-size: 13px;
+}
+
+select, input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 13px;
+    box-sizing: border-box;
+    background: white;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+select:focus, input[type="date"]:focus {
+    outline: none;
+    border-color: #ff9900;
+    box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.1);
+}
+
+select:hover, input[type="date"]:hover {
+    border-color: #ccc;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0;
+    padding: 6px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+    color: #495057;
+}
+
+.checkbox-group label:hover {
+    background: #e9ecef;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    width: 16px;
+    height: 16px;
+    accent-color: #ff9900;
+}
+
+#customDates {
+    display: none;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+}
+
+.date-inputs {
+    display: flex;
+    gap: 12px;
+}
+
+.date-inputs > div {
+    flex: 1;
+}
+
+.date-inputs small {
+    display: block;
+    color: #666;
+    font-weight: 500;
+    margin-bottom: 4px;
+    font-size: 11px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff9900 0%, #ff8c00 100%);
+    color: white;
+    font-size: 16px;
+    padding: 14px 20px;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 10px rgba(255, 153, 0, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ff8c00 0%, #ff7700 100%);
+    box-shadow: 0 4px 15px rgba(255, 153, 0, 0.4);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #007185 0%, #005a6b 100%);
+    color: white;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 113, 133, 0.3);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #005a6b 0%, #004d5a 100%);
+    box-shadow: 0 4px 12px rgba(0, 113, 133, 0.4);
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid #f0f0f0;
+    margin: 25px 0;
+    background: linear-gradient(to right, transparent, #e0e0e0, transparent);
+    height: 1px;
+    border-top: none;
+}
+
+/* Alert styles */
+div[style*="background: #fff3cd"] {
+    border-left: 4px solid #ffc107;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+}
+
+.info-section {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    margin-top: 10px;
+}
+
+.info-section h3 {
+    margin-top: 0;
+}
+
+.info-section ol {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.info-section li {
+    margin-bottom: 4px;
+    color: #666;
+}
+
+small {
+    font-size: 11px;
+    color: #666;
+    font-weight: 400;
+}
+
+/* Scrollbar styling */
+body::-webkit-scrollbar {
+    width: 6px;
+}
+
+body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Loading states */
+.btn.loading {
+    pointer-events: none;
+}
+
+.btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: currentColor;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 300px) {
+    body {
+        width: 280px;
+    }
+    
+    .container {
+        padding: 15px;
+        margin: 5px;
+    }
+    
+    .date-inputs {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* Focus indicators for accessibility */
+button:focus-visible {
+    outline: 2px solid #ff9900;
+    outline-offset: 2px;
+}
+
+input:focus-visible, select:focus-visible {
+    outline: 2px solid #ff9900;
+    outline-offset: 1px;
+}
+
+/* Success/Error states */
+.btn.success {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%) !important;
+}
+
+.btn.error {
+    background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%) !important;
+}
